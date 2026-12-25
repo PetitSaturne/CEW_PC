@@ -1,21 +1,28 @@
-package source.ihm;
+package source.ihm.menu;
 
 import source.Controleur;
 
+import java.awt.Image;
 import java.awt.Toolkit;
 
 import javax.swing.*;
 
 
-public class MainFrame extends JFrame
+public class FrameMenu extends JFrame
 {
+
+	public static final String LIEN_IMAGE = "./source/ihm/images/fond/fond1.png";
+	
+	private static Image imageFond;
+
 	private Controleur ctrl;
 	private JPanel     panelActuel;
 
-
-	public MainFrame(Controleur ctrl)
+	public FrameMenu(Controleur ctrl)
 	{
 		this.ctrl = ctrl;
+
+		FrameMenu.imageFond = this.getToolkit().getImage (FrameMenu.LIEN_IMAGE) ;
 
 		this.setTitle        ("Organisms Battle"   );
 		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
@@ -44,26 +51,17 @@ public class MainFrame extends JFrame
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	}
 
-	/*public void affichageCUI()
-	{
-		System.out.println(this.ctrl.getListeEquipes() );
-	}*/
+	public static Image getImageFond() { return FrameMenu.imageFond; }
 
-	public boolean changerPanel(JPanel panelAppelant, String action)
+	public boolean changerPanel(JPanel panelAppelant)
 	{
-		if (panelAppelant == null) return false;
+		if ( panelAppelant == null  ) return false;
 
 		this.remove(this.panelActuel);
 
-		if (panelAppelant instanceof PanelJouer)
-		{
-			if (action.equals("retour") ) this.panelActuel = new PanelMenu(ctrl, this) ;
-		}
-
-		if (panelAppelant instanceof PanelMenu)
-		{
-			if (action.equals("jouer") ) this.panelActuel = new PanelJouer(ctrl, this) ;
-		}
+		if (panelAppelant instanceof PanelSelection) this.panelActuel = new PanelMenu     (this.ctrl, this) ;
+		if (panelAppelant instanceof PanelMenu )     this.panelActuel = new PanelSelection(this.ctrl, this) ;
+		
 
 		this.add(this.panelActuel);
 		this.majIHM();
@@ -74,7 +72,7 @@ public class MainFrame extends JFrame
 
 	public void majIHM()
 	{
-		this.repaint();
+		this.repaint   ();
 		this.revalidate();
 	}
 	

@@ -1,6 +1,7 @@
-package source.ihm;
+package source.ihm.menu;
 
 import source.Controleur;
+import source.ihm.GestionSouris.GererMenu;
 
 import javax.swing.*;
 
@@ -10,36 +11,27 @@ import java.awt.Graphics;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+
 
 public class PanelMenu extends JPanel implements ActionListener
 {
 	public static final int NB_BOUTON_MENU = 3;
 
 	private Controleur ctrl;
-	private MainFrame frameMenu;
-
-	
-
-	private Image imgFond;
+	private FrameMenu frameMenu;
 
 	private JButton[] tabBtnAction;
+
 	
-
-
-	public PanelMenu(Controleur ctrl, MainFrame frameMenu)
+	public PanelMenu(Controleur ctrl, FrameMenu frameMenu)
 	{	
 		JPanel panelCentre;
 
 		this.ctrl      = ctrl;
 		this.frameMenu = frameMenu;
-
-		this.imgFond = this.getToolkit().getImage ( "./source/ihm/images/fond/fond1.png" );
-
+		
 		this.setLayout(new GridBagLayout() );
 
 		/* ---------------------------------- */
@@ -61,8 +53,6 @@ public class PanelMenu extends JPanel implements ActionListener
 		
 		this.tabBtnAction[0].setPreferredSize(new Dimension(200,40) );
 
-
-
 		panelCentre.setOpaque(false);
 
 		/* ---------------------------------- */
@@ -76,28 +66,23 @@ public class PanelMenu extends JPanel implements ActionListener
 		
 		this.add(panelCentre, new GridBagConstraints() );
 
-		
-
-
 		/* ---------------------------------- */
 		/*      Activation des composants     */
 		/* ---------------------------------- */
 
 		/* ------------- Action ------------- */
 
-		this.tabBtnAction[0].addActionListener(this);
-		this.tabBtnAction[1].addActionListener(this);
-		this.tabBtnAction[2].addActionListener(this);
+		for (JButton btn : tabBtnAction) 
+			btn.addActionListener(this);
+		
 
 		/* ------ Gestion de la souris ------ */
 		
-		GereSouris gereSouris = new GereSouris();
+		GererMenu gereSouris = new GererMenu(this, this.tabBtnAction);
 
-		for (JButton btn : tabBtnAction) 	
-			btn.addMouseListener(gereSouris);
+	//	for (JButton btn : tabBtnAction) 	
+		//	btn.addMouseListener(gereSouris);
 		
-
-
 	}
 
 	/** Anecdote : La méthode paintComponent ici utilisé sert à dessiner (entre autre) le fond du panel
@@ -114,10 +99,9 @@ public class PanelMenu extends JPanel implements ActionListener
 	@Override
 	public void paintComponent(Graphics g)
 	{
-
 		super.paintComponent(g);
 
-		g.drawImage(this.imgFond, 0, 0, this.getWidth(), this.getWidth(), this);
+		g.drawImage(FrameMenu.getImageFond(), 0, 0, this.getWidth(), this.getWidth(), this);
 
 		g.setColor(Color.RED);
 	}
@@ -126,13 +110,11 @@ public class PanelMenu extends JPanel implements ActionListener
 	public void actionPerformed(ActionEvent e) 
 	{
 		if (e.getSource() == this.tabBtnAction[2]) System.exit(0);
-		if (e.getSource() == this.tabBtnAction[0]) this.frameMenu.changerPanel(this, this.tabBtnAction[0].getName() );
+		if (e.getSource() == this.tabBtnAction[0]) this.frameMenu.changerPanel(this );
 
 	}
-	
 
-
-	private class GereSouris extends MouseAdapter	
+	/*private class GereSouris extends MouseAdapter	
 	{
 
 		private JButton btnTemp = new JButton();
@@ -144,7 +126,7 @@ public class PanelMenu extends JPanel implements ActionListener
 
 			if (nomBtn.equals("jouer"       ) ) PanelMenu.this.tabBtnAction[0].setBackground(new Color(100,188,0) );
 			if (nomBtn.equals("paramètres"  ) ) PanelMenu.this.tabBtnAction[1].setBackground(new Color(100,188,0) );
-			if (nomBtn.equals("quitter"     ) ) PanelMenu.this.tabBtnAction[2].setBackground(new Color(188,75,0) );
+			if (nomBtn.equals("quitter"     ) ) PanelMenu.this.tabBtnAction[2].setBackground(new Color(188,75,0 ) );
 		}
 
 		@Override
@@ -159,12 +141,12 @@ public class PanelMenu extends JPanel implements ActionListener
 		@Override
 		public void mouseClicked(MouseEvent ev)
 		{
-			if (ev.getButton() == MouseEvent.BUTTON1) System.out.println("Clique Gauche" );
-			if (ev.getButton() == MouseEvent.BUTTON2) System.out.println("Clique Central");
-			if (ev.getButton() == MouseEvent.BUTTON3) System.out.println("Clique Droit"  );
+			//if (ev.getButton() == MouseEvent.BUTTON1) System.out.println("Clique Gauche" );
+			//if (ev.getButton() == MouseEvent.BUTTON2) System.out.println("Clique Central");
+			//if (ev.getButton() == MouseEvent.BUTTON3) System.out.println("Clique Droit"  );
 		}
 
-	}
+	}*/
 }
 
 /* ---------------------------------- */

@@ -1,31 +1,33 @@
 package source;
 
 import source.metier.*;
-import source.ihm.*;
+import source.ihm.menu.*;
 
 public class Controleur
 {
 
-
-
-	private MainFrame ihm;
-	private Niveau metier;
+	private FrameMenu frameMenu;
+	private Niveau    metier;
 
 	public Controleur()
 	{
 
-		this.metier = new Niveau   ();
-		this.ihm    = new MainFrame(this);
+		this.metier    = new Niveau   ();
+		this.frameMenu = new FrameMenu(this);
 
 	}
 
-	public String getListeEquipes()
+	public String getListeEquipes() { return this.metier.toString();}
+	public void lancerFrame(String type) 
 	{
-		return this.metier.toString();
+		//if (type.equals("Jeu"    ) ) new FrameJeu    (this);
+		//if (type.equals("Edition") ) new FrameEdition(this);
+
 	}
 
 	public static void main(String[] args) 
 	{
 		new Controleur();
 	}
+
 }
