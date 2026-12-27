@@ -1,7 +1,7 @@
 package source.ihm.menu;
 
 import source.Controleur;
-import source.ihm.GestionSouris.*;
+import source.ihm.gestionSouris.*;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -96,16 +96,14 @@ public class PanelSelection extends JPanel implements ActionListener
 
 		GererSouris gereSouris = new GererSelection(this, this.tabBtnAction);
 		
-
-
 	}
 
 	@Override
 	public void actionPerformed(ActionEvent e) 
 	{
-		if (e.getSource() == this.tabBtnAction[0] ) this.ctrl.lancerFrame("Jeu"    );
-		if (e.getSource() == this.tabBtnAction[1] ) this.ctrl.lancerFrame("Edition");
-		if (e.getSource() == this.tabBtnAction[2] ) this.frameMenu.changerPanel(this);
+		if (e.getSource() == this.tabBtnAction[0] ) this.ctrl.lancerFrame      ("Jeu"    );
+		if (e.getSource() == this.tabBtnAction[1] ) this.ctrl.lancerFrame      ("Edition");
+		if (e.getSource() == this.tabBtnAction[2] ) this.frameMenu.changerPanel(this     );
 		
 	}
 

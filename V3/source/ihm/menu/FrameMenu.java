@@ -11,7 +11,7 @@ import javax.swing.*;
 public class FrameMenu extends JFrame
 {
 
-	public static final String LIEN_IMAGE = "./source/ihm/images/fond/fond1.png";
+	public static final String BG_IMAGE = "./source/ihm/images/fond/fond1.png";
 	
 	private static Image imageFond;
 
@@ -22,7 +22,7 @@ public class FrameMenu extends JFrame
 	{
 		this.ctrl = ctrl;
 
-		FrameMenu.imageFond = this.getToolkit().getImage (FrameMenu.LIEN_IMAGE) ;
+		FrameMenu.imageFond = this.getToolkit().getImage (FrameMenu.BG_IMAGE) ;
 
 		this.setTitle        ("Organisms Battle"   );
 		this.setExtendedState(JFrame.MAXIMIZED_BOTH);

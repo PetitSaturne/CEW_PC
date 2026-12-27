@@ -1,12 +1,12 @@
-package source.ihm.GestionSouris;
+package source.ihm.gestionSouris;
 
 
 import source.ihm.menu.PanelSelection;
 
-import java.awt.Color;
 import java.awt.event.*;
-
 import javax.swing.*;
+
+import java.awt.Color;
 
 public class GererSelection extends GererSouris
 {
@@ -23,10 +23,10 @@ public class GererSelection extends GererSouris
 
 		if (nomBtn.equals("campagne" ) ) this.tabComposants[0].setBackground(new Color(251,128,43) ); // Orange
 		if (nomBtn.equals("edition"  ) ) this.tabComposants[1].setBackground(new Color(118,43,251) ); // Violet
-		if (nomBtn.equals("retour"   ) ) this.tabComposants[2].setBackground (new Color(188,75,0  ) ); // Rouge
+		if (nomBtn.equals("retour"   ) ) this.tabComposants[2].setBackground(new Color(188,75,0  ) ); // Rouge
 	}
 
-	@Override
+	/*@Override
 	public void mouseExited(MouseEvent ev)
 	{
 		Color bgNeutre = new JButton().getBackground();
@@ -35,6 +35,6 @@ public class GererSelection extends GererSouris
 		
 			if (comp.getBackground() != bgNeutre )
 				comp.setBackground(bgNeutre );
-	}
+	}*/
 
 }

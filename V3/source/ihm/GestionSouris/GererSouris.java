@@ -1,10 +1,9 @@
-package source.ihm.GestionSouris;
+package source.ihm.gestionSouris;
 
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import javax.swing.*;
+import java.awt.event.*;
 
-import javax.swing.JComponent;
-import javax.swing.JPanel;
+import java.awt.Color;
 
 public abstract class GererSouris extends MouseAdapter
 {
@@ -20,35 +19,23 @@ public abstract class GererSouris extends MouseAdapter
 		
 		for (JComponent comp : tabComp) 
 			comp.addMouseListener(this);
-		
-		
+
 	}
 
-	/*protected void setPanelSrc(JPanel panel)
+	public abstract void mouseEntered (MouseEvent ev);
+	
+	public void mouseExited  (MouseEvent ev) 
 	{
-		if (panel != null) this.panelSrc = panel;	
-	}
+	
+		Color bgNeutre = new JButton().getBackground();
 
-	protected void setComposants(JComponent[] tab)
-	{
-
-		boolean estValide = true;
-
-		if (tab == null) estValide = false;
-
-		for (JComponent comp : tab) 
-			if (comp == null) 
-				estValide = false;
-
-		if (estValide) this.tabComposants = tab;
+		for (JComponent comp : this.tabComposants) 
 		
-	}*/
-
-
-
-	public void mouseEntered (MouseEvent ev  ) {}
-	public void mouseExited  (MouseEvent ev  ) {}
-	public void mouseReleased(MouseEvent ev  ) {}
+			if (comp.getBackground() != bgNeutre )
+				comp.setBackground(bgNeutre );
+	
+	}
+	public void mouseReleased(MouseEvent ev) {}
 
 
 }

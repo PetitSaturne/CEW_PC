@@ -1,7 +1,7 @@
 package source.ihm.menu;
 
 import source.Controleur;
-import source.ihm.GestionSouris.GererMenu;
+import source.ihm.gestionSouris.GererMenu;
 
 import javax.swing.*;
 
@@ -103,7 +103,6 @@ public class PanelMenu extends JPanel implements ActionListener
 
 		g.drawImage(FrameMenu.getImageFond(), 0, 0, this.getWidth(), this.getWidth(), this);
 
-		g.setColor(Color.RED);
 	}
 
 	@Override

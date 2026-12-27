@@ -2,25 +2,55 @@ package source.metier;
 
 import source.metier.unites.*;
 
-import java.util.List;
-import java.util.ArrayList;
+import java.util.*;
 
 import source.metier.exceptions.*;
 
 public class Niveau
 { 
+
 	private List<Equipe>  lstEquipes;
 	private List<Liaison> lstLiaisons;
+
+	private String nomNiveau;
 	
 	public Niveau()
 	{
 		this.lstEquipes  = new ArrayList<Equipe >();
 		this.lstLiaisons = new ArrayList<Liaison>();
+
+		this.nomNiveau = null;
 	}
 
 	/* ---------------------------------- */
 	/*              Acceseurs             */
 	/* ---------------------------------- */
+
+	public String getNomNiveau() { return this.nomNiveau;}
+
+	public Equipe getEquipe(String nomEquipe)
+	{
+		for (Equipe e : this.lstEquipes) 
+			if (e.getNom() == nomEquipe)
+			
+				return e;
+
+		return null;
+
+	}
+
+	public List<String> getEnsEquipe()
+	{
+		List<String> lstNomsEquipe = new ArrayList<String>();
+
+		for (Equipe eq : this.lstEquipes) 
+			lstNomsEquipe.add(eq.getNom() );
+		
+		return lstNomsEquipe;
+		
+	}
+
+
 
 	/**
 	 * 
@@ -56,16 +86,15 @@ public class Niveau
 
 	}
 
-	public Equipe getEquipe(String nomEquipe)
-	{
-		for (Equipe e : this.lstEquipes) 
-			if (e.getNom() == nomEquipe)
-			
-				return e;
 
-		return null;
 
-	}
+	/* ---------------------------------- */
+	/*            Modificateurs           */
+	/* ---------------------------------- */
+
+	public void setNomNiveau(String nom) { this.nomNiveau = nom;}
+
+
 
 	/* ---------------------------------- */
 	/*           Autres Méthodes          */

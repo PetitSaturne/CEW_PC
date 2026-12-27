@@ -5,6 +5,8 @@
 ./source/metier/exceptions/LiaisonException.java
 ./source/metier/exceptions/AjoutException.java
 
+./source/metier/MetierEdition.java
+
 ./source/metier/unites/Cellule.java
 ./source/metier/unites/CelluleAttaque.java
 ./source/metier/unites/CelluleDefense.java
@@ -14,6 +16,12 @@
 ./source/ihm/menu/FrameMenu.java
 ./source/ihm/menu/PanelMenu.java
 ./source/ihm/menu/PanelSelection.java
+
+./source/ihm/edition/FrameEdition.java
+./source/ihm/edition/MenuBarreEdit.java
+./source/ihm/edition/PanelEdition.java
+./source/ihm/edition/PanelAjout.java
+
 
 ./source/Controleur.java
 ./source/TestCellule.java
