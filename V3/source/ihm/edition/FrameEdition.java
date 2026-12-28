@@ -14,10 +14,12 @@ import java.awt.Toolkit;
 public class FrameEdition extends JFrame
 {
 
-	public static final String BG_IMAGE = "./source/ihm/images/fond/pattern_fog_512.png";
-
 	public static final int LARGEUR_FRAME = Toolkit.getDefaultToolkit().getScreenSize().width;
 	public static final int HAUTEUR_FRAME = Toolkit.getDefaultToolkit().getScreenSize().height;
+
+	public static final String BG_IMAGE = "./source/ihm/images/fond/pattern_fog_512.png";
+	public static final String 
+
 
 	private static Image imageFond;
 
@@ -54,8 +56,8 @@ public class FrameEdition extends JFrame
 
 		this.menuBarre = new MenuBarreEdit(ctrl, this);
 
-		this.panelEdition   = new PanelEdition  (ctrl, this);
-		this.panelAjout = new PanelAjout(ctrl, this);
+		this.panelEdition = new PanelEdition(ctrl, this);
+		this.panelAjout   = new PanelAjout  (ctrl, this);
 
 		this.spp = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT);
 		
