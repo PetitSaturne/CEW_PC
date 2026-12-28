@@ -17,8 +17,8 @@ public class FrameEdition extends JFrame
 	public static final int LARGEUR_FRAME = Toolkit.getDefaultToolkit().getScreenSize().width;
 	public static final int HAUTEUR_FRAME = Toolkit.getDefaultToolkit().getScreenSize().height;
 
-	public static final String BG_IMAGE = "./source/ihm/images/fond/pattern_fog_512.png";
-	public static final String 
+	public static final String LIEN_IMAGE   = "./source/ihm/images/fond/pattern_fog_512.png";
+	public static final String LIEN_SPRITES = "./source/ihm/images/sprites/";
 
 
 	private static Image imageFond;
@@ -48,7 +48,7 @@ public class FrameEdition extends JFrame
 		
 
 
-		FrameEdition.imageFond = this.getToolkit().getImage (FrameEdition.BG_IMAGE) ;
+		FrameEdition.imageFond = this.getToolkit().getImage (FrameEdition.LIEN_IMAGE) ;
 
 		/* ---------------------------------- */
 		/*       Création des composants      */
@@ -65,7 +65,7 @@ public class FrameEdition extends JFrame
 		/*    Configuration des composants    */
 		/* ---------------------------------- */
 
-		this.spp.setEnabled        (false);
+		//this.spp.setEnabled        (false);
 		this.spp.setDividerLocation( (int) (LARGEUR_FRAME * 0.75) );
 
 		/* ---------------------------------- */
