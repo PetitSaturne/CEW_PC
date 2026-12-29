@@ -97,7 +97,7 @@ public class Cellule
 		this.niveauPrc        = this.niveauActuel;
 		this.pv               = pv;
 		this.nbLiasonsActives = 0;
-		this.capacite         = "Normale";
+		this.capacite         = "Classique";
 
 		this.calibrerPV    ();
 		this.calibrerNiveau();

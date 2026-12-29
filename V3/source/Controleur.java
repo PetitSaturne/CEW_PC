@@ -3,24 +3,28 @@ package source;
 import source.metier.*;
 
 import source.ihm.menu.*;
+import source.ihm.edition.*;
 
 import java.util.*;
 
-import source.ihm.edition.*;
 
 
 public class Controleur
 {
 
+	private static final int METIER_EDITION = 1;
+	private static final int METIER_JEU     = 2;
+
+	private Metier metier;
+
 	/* ---------------------------------- */
-	/*         Composants Edition         */
+	/*       Composants IHM Edition       */
 	/* ---------------------------------- */
 	private FrameMenu     frameMenu;
 	private FrameEdition  frameEdition;
-	private MetierEdition metierEdition;
 
 	/* ---------------------------------- */
-	/*           Composants Jeu           */
+	/*         Composants IHM Jeu         */
 	/* ---------------------------------- */
 
 	/** */
@@ -28,7 +32,7 @@ public class Controleur
 	public Controleur()
 	{
 
-		this.metierEdition = new MetierEdition();		
+		this.metier        = new Metier      ();		
 		this.frameMenu     = new FrameMenu   (this);
 		this.frameEdition  = new FrameEdition(this);
 
@@ -40,11 +44,31 @@ public class Controleur
 
 	/* ----------- Accesseurs ----------- */
 
-	public List<String> getEnsEquipe() { return this.metierEdition.getEnsEquipe();}
+	public String[] getEnsEquipe() { return this.metier.getEnsEquipe();}
+	public String[] getEnsType  () { return this.metier.getEnsType  ();}
 
 	/* ---------- Modificateurs --------- */
 
-	public void setNomNiveau(String nom) { this.metierEdition.setNomNiveau(nom);}
+	/**
+	 * Change la configuration du Métier selon l'IHM
+	 * 
+	 * 
+	 * 
+	 /* ------Sera fait plus tard ----- */
+	 /* Si le Métier est en mode Édition, il est inactif
+	 * Si le Métier est en mode Jeu    , il joue le niveau du fichier fourni en @param
+
+
+	 * 
+	 */
+
+	public void setConfigMetier(String niveau)
+	{
+		this.metier.setNiveau(niveau);
+
+
+
+	}
 
 
 	/* ---------------------------------- */
@@ -54,12 +78,13 @@ public class Controleur
 
 	public void lancerFrame(String type) 
 	{
-		//if (type.equals("Jeu"    ) ) new FrameJeu    (this);
+		//if (type.equals("Jeu"    ) ) this.frameJeu = new FrameJeu (this);
 		if (type.equals("Edition") ) 
 		{
 
 			this.frameMenu   .setVisible(false);
 			this.frameEdition.setVisible(true );
+			
 		}
 
 		if (type.equals("Menu") )

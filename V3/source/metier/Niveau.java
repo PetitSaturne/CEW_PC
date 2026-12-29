@@ -9,6 +9,9 @@ import source.metier.exceptions.*;
 public class Niveau
 { 
 
+	protected static final String[] TAB_EQUIPE = {"Verte"    , "Rouge"  , "Rose", "Orange", "Grise"  };
+	protected static final String[] TAB_TYPE   = {"Classique", "Attaque", "Soin", "Bonus" , "Défense"};
+
 	private List<Equipe>  lstEquipes;
 	private List<Liaison> lstLiaisons;
 
@@ -39,16 +42,6 @@ public class Niveau
 
 	}
 
-	public List<String> getEnsEquipe()
-	{
-		List<String> lstNomsEquipe = new ArrayList<String>();
-
-		for (Equipe eq : this.lstEquipes) 
-			lstNomsEquipe.add(eq.getNom() );
-		
-		return lstNomsEquipe;
-		
-	}
 
 
 

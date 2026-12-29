@@ -5,7 +5,7 @@
 ./source/metier/exceptions/LiaisonException.java
 ./source/metier/exceptions/AjoutException.java
 
-./source/metier/MetierEdition.java
+./source/metier/Metier.java
 
 ./source/metier/unites/Cellule.java
 ./source/metier/unites/CelluleAttaque.java

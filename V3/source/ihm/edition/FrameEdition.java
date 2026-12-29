@@ -78,7 +78,6 @@ public class FrameEdition extends JFrame
 		this.spp.setLeftComponent (this.panelEdition);
 		this.spp.setRightComponent(this.panelAjout  );
 
-		
 		this.add(this.spp, BorderLayout.CENTER);
 		
 		this.setJMenuBar(menuBarre);
@@ -88,6 +87,8 @@ public class FrameEdition extends JFrame
 		/* ---------------------------------- */
 
 		//this.setVisible(true);
+
+		//this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
 		this.addWindowListener(new GestionFermeture() );
 		
@@ -102,6 +103,7 @@ public class FrameEdition extends JFrame
 		public void windowClosing(WindowEvent e) 
 		{
 			FrameEdition.this.panelAjout.retirerSelection();
+			FrameEdition.this.panelAjout.majIHM();
 			FrameEdition.this.ctrl.lancerFrame("Menu");
 		}
 	}
