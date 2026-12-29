@@ -9,6 +9,9 @@ import java.awt.BorderLayout;
 
 import java.awt.Image;
 import java.awt.Toolkit;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 
 
 public class FrameEdition extends JFrame
@@ -85,12 +88,22 @@ public class FrameEdition extends JFrame
 		/* ---------------------------------- */
 
 		//this.setVisible(true);
-		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+		this.addWindowListener(new GestionFermeture() );
+		
 
 	}
 
 	public static Image getImageFond() { return FrameEdition.imageFond; }
 
-
-	
+	private class GestionFermeture extends WindowAdapter
+	{
+		@Override
+		public void windowClosing(WindowEvent e) 
+		{
+			FrameEdition.this.panelAjout.retirerSelection();
+			FrameEdition.this.ctrl.lancerFrame("Menu");
+		}
+	}
 }
+

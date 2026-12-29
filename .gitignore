@@ -3,7 +3,9 @@
 
 # Log file
 *.log
-*.todolist
+
+IdeeV3.txt
+ToDoListV3.txt
 
 # BlueJ files
 *.ctxt
