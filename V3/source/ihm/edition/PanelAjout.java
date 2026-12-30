@@ -6,10 +6,9 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
 import java.awt.Image;
 import java.awt.Insets;
 import java.awt.RenderingHints;
@@ -28,10 +27,13 @@ public class PanelAjout extends JPanel implements ActionListener
 
 	private JToggleButton equipeSelectionnee;
 
-	/* ----------- Composants ----------- */
+	/* ----- Composants Objets autre ---- */
+
+	private JPanel panelObjets;
+
+	/* ------- Composants Cellules ------ */
 
 	private JPanel panelCellule;
-	private JPanel panelObjets;
 
 	private JPanel panelNord;
 	private JPanel panelCentre;
@@ -54,7 +56,7 @@ public class PanelAjout extends JPanel implements ActionListener
 		this.setLayout(new BorderLayout() );
 
 		// Permet d'ajouter un écart entre les bordures du panel et ses composants
-		this.setBorder(BorderFactory.createEmptyBorder(20, 0, 0, 0)); // haut, gauche, bas, droite
+		//this.setBorder(BorderFactory.createEmptyBorder(20, 0, 0, 0)); // haut, gauche, bas, droite
 
 		/* ---------------------------------- */
 		/*       Création des composants      */
@@ -63,8 +65,8 @@ public class PanelAjout extends JPanel implements ActionListener
 
 		this.panelCellule    = new JPanel(new BorderLayout() );
 
-		this.panelNord   = new JPanel(new GridBagLayout() );
-		this.panelCentre = new JPanel(new GridBagLayout() );
+		this.panelNord   = new JPanel();
+		this.panelCentre = new JPanel();
 
 		this.spPanel = new JScrollPane();
 
@@ -119,18 +121,18 @@ public class PanelAjout extends JPanel implements ActionListener
 		this.spPanel.getVerticalScrollBar  ().setUnitIncrement (30);
 
 		this.spPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+		this.spPanel.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
 
 		this.panelCellule   .setOpaque(false);
-		this.panelNord  .setOpaque(false);
-		this.panelCentre.setOpaque(false);
+		this.panelNord      .setOpaque(false);
+		this.panelCentre    .setOpaque(false);
 
-		this.panelNord = this.configBagLayout(this.panelNord, tabTglEquipe, btgEquipe);
+		this.panelNord = this.configLignes(this.panelNord, this.tabTglEquipe, this.btgEquipe, 2, 2, 1);
+
 
 		/* ---------------------------------- */
 		/*    Positionnement des composants   */
 		/* ---------------------------------- */
-
-		/* ------------- spPanel ------------ */
 
 		this.spPanel.add(this.panelNord);
 
@@ -159,6 +161,7 @@ public class PanelAjout extends JPanel implements ActionListener
 
 		if (this.equipeSelectionnee != null )
 		{
+			this.frameMere.setTailleSplitPane(FrameEdition.TAILLE_SP_ETENDU);
 			this.panelCellule.remove(this.panelCentre);
 			this.panelCentre.removeAll();
 
@@ -197,8 +200,11 @@ public class PanelAjout extends JPanel implements ActionListener
 
 				switch (this.ctrl.getEnsType()[cpt].toLowerCase())
 				{
-					case "attaque" -> decalageY = -1.0 / 6;		// Décale un peu vers le bas du fait que ça soit un triangle
-					case "défense" -> echelle   = 1.10;			// Aggrandi un peu l'anneau car la forme d'origine touche les bords
+					// Décale un peu vers le bas du fait que ça soit un triangle
+					case "attaque"        -> decalageY = -1.0 / 6;	
+
+					// Aggrandi un peu l'anneau car la forme d'origine touche les bords
+					case "défense","bonus" -> echelle   = 1.10;		
 				}
 
 				tglBtnTemp = this.configTglBtn(tailleSelection, sprite, echelle, decalageY);
@@ -208,12 +214,16 @@ public class PanelAjout extends JPanel implements ActionListener
 
 			}
 			
-			this.panelCentre = this.configBagLayout(panelCentre, tabTglCellule, btgCellule);
+			this.panelCentre = this.configLignes(this.panelCentre, this.tabTglCellule, this.btgCellule, 3, 2);
 
 			this.panelCellule.add(this.panelCentre, BorderLayout.CENTER);
 		}
 
-		else this.panelCellule.remove(this.panelCentre);
+		else 
+		{
+			this.panelCellule.remove(this.panelCentre);
+			this.frameMere.setTailleSplitPane( (int) (FrameEdition.TAILLE_SP_ETENDU) );
+		}
 		
 
 		this.revalidate();
@@ -260,34 +270,29 @@ public class PanelAjout extends JPanel implements ActionListener
 
 	}
 
-	private JPanel configBagLayout(JPanel panel, JToggleButton[] tab, ButtonGroup btg)
+	private JPanel configLignes(JPanel panel, JToggleButton[] tab, ButtonGroup btg, int... parLigne)
 	{
+		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
-		GridBagConstraints gbc = new GridBagConstraints();
+		int indice = 0;
 
-		gbc.gridwidth = 2;
-		gbc.insets    = new Insets(10, 10, 10, 10);
-
-		for (int cpt = 0; cpt < tab.length; cpt++)
+		for (int nbLigne : parLigne)
 		{
-			gbc.gridy     =  cpt / 2;
-			gbc.gridx     = (cpt % 2) * 2;
-			gbc.gridwidth = 2;
+			JPanel ligne = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 10) );
+			ligne.setOpaque(false);
 
-			// le dernier, seul sur sa ligne : il occupe les 4 colonnes et se centre
-			if (cpt == tab.length - 1 && tab.length % 2 == 1)
+			for (int cpt = 0; cpt < nbLigne && indice < tab.length; cpt++)
 			{
-				gbc.gridx     = 0;
-				gbc.gridwidth = 4;
-				gbc.anchor    = GridBagConstraints.CENTER;
+				btg  .add(tab[indice]);
+				ligne.add(tab[indice]);
+				
+				indice++;
 			}
 
-			btg  .add(tab[cpt]);
-			panel.add(tab[cpt], gbc);
+			panel.add(ligne);
 		}
 
 		return panel;
-
 	}
 
 	private JToggleButton configTglBtn(int tailleSelection, Image sprite)
@@ -341,7 +346,6 @@ public class PanelAjout extends JPanel implements ActionListener
 		private int    hauteur;
 		private double echelleAnneau;
 		private double decalageY;
-
 
 		public IconeSuperposee(Image fond, Image sprite, int largeur, int hauteur, double echelleAnneau, double decalageY)
 		{

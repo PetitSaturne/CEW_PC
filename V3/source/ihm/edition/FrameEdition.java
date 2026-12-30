@@ -11,7 +11,6 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 
 
 public class FrameEdition extends JFrame
@@ -19,6 +18,11 @@ public class FrameEdition extends JFrame
 
 	public static final int LARGEUR_FRAME = Toolkit.getDefaultToolkit().getScreenSize().width;
 	public static final int HAUTEUR_FRAME = Toolkit.getDefaultToolkit().getScreenSize().height;
+
+	// Configuration du splitPane
+	/* -  ==============   + */
+	public static final int TAILLE_SP_STANDARD = (int) (LARGEUR_FRAME * 0.75);
+	public static final int TAILLE_SP_ETENDU   = 1050;
 
 	public static final String LIEN_IMAGE   = "./source/ihm/images/fond/pattern_fog_512.png";
 	public static final String LIEN_SPRITES = "./source/ihm/images/sprites/";
@@ -36,8 +40,6 @@ public class FrameEdition extends JFrame
 
 	private JSplitPane spp;
 
-
-
 	public FrameEdition(Controleur ctrl)
 	{
 
@@ -47,9 +49,6 @@ public class FrameEdition extends JFrame
 		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
 
 		this.setSize(LARGEUR_FRAME, HAUTEUR_FRAME);	
-
-		
-
 
 		FrameEdition.imageFond = this.getToolkit().getImage (FrameEdition.LIEN_IMAGE) ;
 
@@ -68,16 +67,14 @@ public class FrameEdition extends JFrame
 		/*    Configuration des composants    */
 		/* ---------------------------------- */
 
-		//this.spp.setEnabled        (false);
-		this.spp.setDividerLocation( (int) (LARGEUR_FRAME * 0.75) );
+		this.spp.setEnabled    (false);
+		this.setTailleSplitPane(TAILLE_SP_STANDARD);
 
 		/* ---------------------------------- */
 		/*    Positionnement des composants   */
 		/* ---------------------------------- */
 
 		this.spp.setLeftComponent (this.panelEdition);
-		this.spp.setRightComponent(this.panelAjout  );
-
 		this.add(this.spp, BorderLayout.CENTER);
 		
 		this.setJMenuBar(menuBarre);
@@ -92,6 +89,31 @@ public class FrameEdition extends JFrame
 
 		this.addWindowListener(new GestionFermeture() );
 		
+
+	}
+
+	public void setTailleSplitPane(int taille) 
+	{
+		this.spp.setDividerLocation(taille);
+	}
+
+	public boolean panelAjoutVisible() { return this.spp.getRightComponent() != null;}
+
+	public void gererPanelAjout()
+	{
+		if (!panelAjoutVisible() ) 
+		{
+			this.spp.setRightComponent(this.panelAjout);
+			this.setTailleSplitPane(TAILLE_SP_STANDARD);
+		}
+		else 
+		{
+			this.spp.setRightComponent(null);
+
+			this.panelAjout.retirerSelection();
+			this.panelAjout.majIHM();
+		}                     
+
 
 	}
 

@@ -17,11 +17,12 @@ public class MenuBarreEdit extends JMenuBar implements ActionListener
 		{ "I"  , "Enregistrer"       , "E", "CTRL+S"      , "false" },
 		{ "I"  , "Enregistrer Sous"  , "S", "CTRL+SHIFT+S", "false" },
 		{ "S"                                                       },
-		{ "I"  , "Fermer"            ,"F" , "CTRL+W"      , "false" },
-		{ "I"  , "Quitter"           ,"Q" , "ALT+F4"      , ""      },
-		{ "M"  , "Edition"           ,"E" , ""            , "false" },
-		{ "I"  , "Annuler"           ,"A" , "CTRL+Z"      , ""      },
-		{ "I"  , "Rétablir"          ,"R" , "CTRL+Y"      , ""      },
+		{ "I"  , "Fermer"            , "F", "CTRL+W"      , "false" },
+		{ "I"  , "Quitter"           , "Q", "ALT+F4"      , ""      },
+		{ "M"  , "Edition"           , "E", ""            , "true"  },
+		{ "I"  , "Palette d'éléments", "P", "ALT+P"       , ""      },
+		{ "I"  , "Annuler"           , "A", "CTRL+Z"      , ""      },
+		{ "I"  , "Rétablir"          , "R", "CTRL+Y"      , ""      },
 		//{ "I"  , "Zoomer"            ,"m" , "CTRL+SHIFT+Z", "false" },
 		{ "M"  , "Aide"              ,"A" ,  ""           , "false" },
 	};
@@ -106,10 +107,15 @@ public class MenuBarreEdit extends JMenuBar implements ActionListener
 	@Override
 	public void actionPerformed(ActionEvent e) 
 	{
-		JMenuItem menui = (JMenuItem) e.getSource();
+		String nomMenui = ((JMenuItem) e.getSource() ).getText();
 
-		if (menui.getText().equals("Quitter") ) this.ctrl.lancerFrame("Menu");
+		switch (nomMenui) 
+		{
+			case "Quitter"            -> this.ctrl.lancerFrame("Menu");
+			case "Palette d'éléments" -> this.frameMere.gererPanelAjout();
 
+
+		}
 	}
 
 }
