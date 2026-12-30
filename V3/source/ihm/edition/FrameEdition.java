@@ -4,9 +4,13 @@ import source.Controleur;
 
 
 import javax.swing.*;
+import javax.swing.plaf.basic.BasicSplitPaneDivider;
+import javax.swing.plaf.basic.BasicSplitPaneUI;
 
 import java.awt.BorderLayout;
-
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.WindowAdapter;
@@ -68,6 +72,32 @@ public class FrameEdition extends JFrame
 		/* ---------------------------------- */
 
 		this.spp.setEnabled    (false);
+
+		/*this.spp.setUI(new BasicSplitPaneUI()
+		{
+			@Override
+			public BasicSplitPaneDivider createDefaultDivider()
+			{
+				return new BasicSplitPaneDivider(this)
+				{
+					{   // bloc d'initialisation : s'exécute à la création
+						this.setBackground(new Color(0,0,0,0));
+						this.setBorder(null);
+						
+					}
+
+					@Override
+					public void paint(Graphics g) { }
+				};
+			}
+
+		});*/
+
+
+		this.spp.setBorder(null);
+		this.spp.setOpaque(false);
+		this.spp.setDividerSize(3);
+		
 		this.setTailleSplitPane(TAILLE_SP_STANDARD);
 
 		/* ---------------------------------- */

@@ -11,6 +11,7 @@ public class Niveau
 
 	protected static final String[] TAB_EQUIPE = {"Verte"    , "Rouge"  , "Rose", "Orange", "Grise"  };
 	protected static final String[] TAB_TYPE   = {"Classique", "Attaque", "Soin", "Bonus" , "Défense"};
+	protected static final String[] TAB_OBJET  = {"Mur"};
 
 	private List<Equipe>  lstEquipes;
 	private List<Liaison> lstLiaisons;

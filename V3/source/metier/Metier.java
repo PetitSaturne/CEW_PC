@@ -18,6 +18,7 @@ public class Metier
 
 	public String[] getEnsEquipe() { return Niveau.TAB_EQUIPE;}
 	public String[] getEnsType  () { return Niveau.TAB_TYPE  ;}
+	public String[] getEnsObjet () { return Niveau.TAB_OBJET ;}
 	
 	/* ---------------------------------- */
 	/*            Modificateurs           */

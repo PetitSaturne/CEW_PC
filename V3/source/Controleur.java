@@ -46,6 +46,8 @@ public class Controleur
 
 	public String[] getEnsEquipe() { return this.metier.getEnsEquipe();}
 	public String[] getEnsType  () { return this.metier.getEnsType  ();}
+	public String[] getEnsObjet () { return this.metier.getEnsObjet ();}
+
 
 	/* ---------- Modificateurs --------- */
 
