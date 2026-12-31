@@ -12,6 +12,9 @@ public class Equipe
 	/*              Attributs             */
 	/* ---------------------------------- */
 
+	private int[] tabTypeCellules;
+	private int[] tabProchainNumero;       
+
 	private List<Cellule> lstCellule;
 	private String        nom;
 
@@ -20,25 +23,58 @@ public class Equipe
 		this.nom         = nom;
 		this.lstCellule  = new ArrayList <Cellule>();
 
+		this.tabTypeCellules   = new int[Niveau.TAB_TYPE     .length];
+		this.tabProchainNumero = new int[this.tabTypeCellules.length];
+
 	}
 
 	/* ---------------------------------- */
 	/*             Accesseurs             */
 	/* ---------------------------------- */
 
-	public Cellule getCellule (char nomCellule)
+	public Cellule getCellule (String nomCellule)
 	{
 		for (Cellule cellule : this.lstCellule) 
-			if (cellule.getNom() == nomCellule)
+			if (cellule.getNom().equals(nomCellule) )
 				
 				return cellule;
 
 		return null;
 	}
 
-	public List<Cellule> getLstCellules() { return new ArrayList<>(this.lstCellule);}
+
+	public List<Cellule> getLstCellules() { return this.lstCellule;}
 	public int           getNbCellules () { return this.lstCellule.size();}  
 	public String        getNom        () { return this.nom              ;}
+
+	public int getNbTypeActifs(Cellule c)
+	{
+		for (int cpt = 0; cpt < this.tabTypeCellules.length; cpt++) 
+
+			if ( (c.getCapacite().equals(Niveau.TAB_TYPE[cpt]) ) )
+				return this.tabTypeCellules[cpt];
+
+		return -1;
+		
+	}
+
+	
+
+	/* ---------------------------------- */
+	/*            Modificateurs           */
+	/* ---------------------------------- */
+
+	public void setNbTypeActifs(char operation, Cellule c)
+	{
+
+		for (int cpt = 0; cpt < this.tabTypeCellules.length; cpt++) 
+
+			if (c.getCapacite().equals(Niveau.TAB_TYPE[cpt]) )
+				
+				this.tabTypeCellules[cpt] += (operation == '+') ? 1 : -1;
+
+	}
+
 
 	/* ---------------------------------- */
 	/*           Autres Méthodes          */
@@ -54,18 +90,33 @@ public class Equipe
 		if (c != null)
 		{
 			this.lstCellule.add(c);
-			c.setEquipe(this);
+			this.setNbTypeActifs('+', c);
 		}
+	}
+
+	public String genererNomCellule(String capacite)
+	{
+		for (int cpt = 0; cpt < Niveau.TAB_TYPE.length; cpt++)
+
+			if (Niveau.TAB_TYPE[cpt].equals(capacite) )
+			
+				return capacite + "_" +   this.nom.substring(0, 4) +
+				                  "_" + this.tabProchainNumero[cpt]++;
+
+		return null;
 	}
 
 	/**
 	 * 
 	 */
 
-	public void viderListe()
-	{ 
+	public void viderListe() 
+	{
 		this.lstCellule.removeAll(lstCellule);
-		Cellule.reinitialiserCompteur();
+
+		for (int cpt = 0; cpt < this.tabTypeCellules.length; cpt++) 
+			this.tabTypeCellules[cpt] = 0;
+		
 	}
 
 	/**
@@ -81,7 +132,10 @@ public class Equipe
 		for (Cellule cellule : this.lstCellule) 
 		
 			if (cellule == c)
+			{
 				lstTemp.remove(c);
+				this.setNbTypeActifs('-', c);
+			}
 
 		this.lstCellule = lstTemp;
 		
@@ -103,6 +157,8 @@ public class Equipe
 		return sRet;
 
 	}
+
+
 
 	/**
 	 * 

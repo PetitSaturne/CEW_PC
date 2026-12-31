@@ -35,7 +35,7 @@ public class Niveau
 	public Equipe getEquipe(String nomEquipe)
 	{
 		for (Equipe e : this.lstEquipes) 
-			if (e.getNom() == nomEquipe)
+			if (e.getNom().equals(nomEquipe) )
 			
 				return e;
 
@@ -67,9 +67,9 @@ public class Niveau
 			{
 				for (Cellule c : e.getLstCellules() ) 
 				{
-					if (c.getNbLiaisonsActives() > 0 )
-						sRet += c.getNom()  + " effectue "  + c.getNbLiaisonsActives() +
-										"/" +                 c.getNbTentacules     () + " liaisons actives.\n";	
+					if (c.getNbLiaisonsActive() > 0 )
+						sRet += String.format("%-16s",     c.getNom() ) + " effectue "  + c.getNbLiaisonsActive() +
+										"/" + c.getNbLiaisonsPossible() + " liaisons actives.\n";	
 				}
 			}
 
@@ -131,8 +131,13 @@ public class Niveau
 			for (Equipe e : this.lstEquipes) 
 				if (e.getNom().equals(nomEquipe) )
 				{
-					e.ajouterCellule(c);	
-					System.out.println("Cellule " + c.getNom() + " ajoutée à " +  e.getNom() + ".");
+					e.ajouterCellule(c);
+					c.setNom(e.genererNomCellule(c.getCapacite() ) );	
+
+					System.out.println
+					("Cellule " + String.format("%-16s", c.getNom() ));
+
+					
 				}
 		} 
 		catch (Exception e) 
@@ -148,7 +153,7 @@ public class Niveau
 	 * @param vers
 	 */
 
-	public void relierCellule(char de, char vers)
+	public void relierCellule(String de, String vers)
 	{
 		Cellule celSource, celDest;
 
@@ -158,8 +163,8 @@ public class Niveau
 
 			for (Cellule c : equipe.getLstCellules() ) 
 			{
-				if ( c.getNom() == de   ) celSource = c;
-				if ( c.getNom() == vers ) celDest   = c;
+				if ( c.getNom().equals(de)   ) celSource = c;
+				if ( c.getNom().equals(vers) ) celDest   = c;
 			}
 
 		try 
@@ -179,8 +184,8 @@ public class Niveau
 					
 			}
 
-			if (celSource.getEquipe().getNom().equals("Neutre") ) 
-				throw new LiaisonException("NeutralSourceException", "La cellule source n'appartient à aucune équipe.");
+			if (celSource.getEquipe().getNom().equals("Grise") ) 
+				throw new LiaisonException("NeutralCellException", "La cellule source n'appartient à aucune équipe.");
 
 			if (celSource != celDest )
 			{
@@ -194,17 +199,26 @@ public class Niveau
 					{
 						lTemp = l;
 						// ...Uniquement si la cellule destination n'est pas Neutre
-						if ( celDest.getEquipe().getNom().equals("Neutre") ) 
-							throw new LiaisonException("NeutralSourceException", "La cellule source n'appartient à aucune équipe.");
+						if ( celDest.getEquipe().getNom().equals("Grise") )
+						{
+							throw new LiaisonException("NeutralCellException", 
+							"La cellule de destination " + celDest.getNom() + " n'appartient à aucune équipe.");
+
+						}
 						
 						if (!celSource.lienPossible() )
-							throw new LiaisonException("TooManyLinksException", "La Cellule source possède trop de liens existants.");
+						{
+							throw new LiaisonException
+							("TooManyLinksException", "La Cellule source " + celSource.getNom() + 
+							" possède trop de liens existants.");
+						}
+
 						
 
 						l.echanger();
 						System.out.println("Direction du lien modifié");
-						celDest.supprimerLiaisonActive();
-						celSource.ajouterLiaisonActive();
+						celDest.setNbLiaisonsActive('-');
+						celSource.setNbLiaisonsActive('+');
 						
 					}					
 				}
@@ -214,11 +228,15 @@ public class Niveau
 				{
 
 					if (!celSource.lienPossible() )
-						throw new LiaisonException("TooManyLinksException", "La Cellule source possède trop de liens existants.");
+					{
+						throw new LiaisonException
+						("TooManyLinksException", "La Cellule source " + celSource.getNom() + 
+						" possède trop de liens existants.");
+					}
 
 					this.lstLiaisons.add(new Liaison(celSource, celDest) );
 
-					celSource.ajouterLiaisonActive();
+					celSource.setNbLiaisonsActive('+');
 					System.out.println("Lien crée");
 				}
 			}	
@@ -238,7 +256,7 @@ public class Niveau
 	 */
 			
 
-	public void supprimerLiaison(char nom1, char nom2)
+	public void supprimerLiaison(String nom1, String nom2)
 	{
 
 		Cellule cel1, cel2;
@@ -252,7 +270,7 @@ public class Niveau
 		for (Equipe equipe : lstEquipes) 
 			for (Cellule c : equipe.getLstCellules() ) 
 			{
-				if (c.getNom() == nom1 || c.getNom() == nom2)
+				if (c.getNom().equals(nom1) || c.getNom().equals(nom2) )
 				{
 					if (cel1 == null) cel1 = c;
 					else              cel2 = c;		
@@ -282,7 +300,7 @@ public class Niveau
 			        cel1 == l.getDest  () && cel2 == l.getSource() )
 				{
 					lTemp = l;
-					l.getSource().supprimerLiaisonActive();
+					l.getSource().setNbLiaisonsActive('-');
 					lstTemp.remove(l);
 					System.out.println("Lien supprimé");
 
@@ -310,8 +328,8 @@ public class Niveau
 		{
 			Cellule cSource = l.getSource();
 			
-			while (cSource.getNbLiaisonsActives() > 0)
-				cSource.supprimerLiaisonActive();
+			while (cSource.getNbLiaisonsActive() > 0)
+				cSource.setNbLiaisonsActive('-');
 		}
 
 		this.lstLiaisons.removeAll(lstLiaisons);

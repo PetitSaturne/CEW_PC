@@ -1,22 +1,16 @@
 package source.metier.unites;
 
+import source.metier.Equipe;
+
 public class CelluleBonus extends Cellule
 {
 
-	public static CelluleBonus creerCellule(int niveauActuel, int pv)
+	public CelluleBonus(Equipe equipe,int lig, int col)
 	{
-
-		if (!Cellule.parametresValide(niveauActuel, pv)) return null;
-		return new CelluleBonus( niveauActuel, pv);
-
-	}
-
-	private CelluleBonus(int niveauActuel, int pv)
-	{
-		super( niveauActuel, pv);
-
+		super( equipe, lig, col);
+		
 		this.capacite = "Bonus";
-		this.nbTentacules++;
+		this.nbLiaisonsPossible++;
 		
 	}
 	

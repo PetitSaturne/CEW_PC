@@ -40,9 +40,9 @@ public class Liaison
 	
 	public String toString()
 	{
-		return this.celluleSource.getNom()      + " de " + this.celluleSource.getEquipe().getNom() + 
+		return String.format("%-16s",this.celluleSource.getNom() ) +
 			   " est la source d'un lien vers " + 
-			   this.celluleDest  .getNom()      + " de " + this.celluleDest  .getEquipe().getNom() + "\n";
+			   this.celluleDest  .getNom()      + "\n";
 
 	}
 

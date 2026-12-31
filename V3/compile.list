@@ -24,6 +24,5 @@
 
 
 ./source/Controleur.java
-./source/TestCellule.java
 ./source/TestEquipe.java
 ./source/TestNiveau.java

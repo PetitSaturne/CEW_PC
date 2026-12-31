@@ -1,22 +1,16 @@
 package source.metier.unites;
 
+import source.metier.Equipe;
 
 public class CelluleAttaque extends Cellule
 {
 
-	public static CelluleAttaque creerCellule(int niveauActuel, int pv )
+	public CelluleAttaque(Equipe equipe, int lig, int col )
 	{
-
-		if (!Cellule.parametresValide(niveauActuel, pv) ) return null;
-		return new CelluleAttaque( niveauActuel, pv );
-
-	}
-
-	private CelluleAttaque(int niveauActuel, int pv )
-	{
-		super( niveauActuel, pv );
+		super( equipe, lig, col);
+		
 		this.capacite = "Attaque";
 		
 	}
-	
+
 }
