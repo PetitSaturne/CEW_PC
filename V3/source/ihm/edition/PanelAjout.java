@@ -3,19 +3,18 @@ package source.ihm.edition;
 import source.Controleur;
 
 import java.awt.BorderLayout;
-import java.awt.Font;
 
 import javax.swing.*;
+import javax.swing.event.*;
 
 
-public class PanelAjout extends JPanel
+public class PanelAjout extends JPanel implements ChangeListener
 {
 	private Controleur   ctrl;
 	private FrameEdition frameMere;
 
 	private PanelAjoutCellule panelAjoutCellule;
-
-	//private JPanel panelObjets;
+	private PanelAjoutObjet   panelAjoutObjet;
 
 	/* ----------- Composants ----------- */
 
@@ -34,11 +33,10 @@ public class PanelAjout extends JPanel
 		/* ---------------------------------- */
 
 		this.panelAjoutCellule = new PanelAjoutCellule(ctrl, frameMere);
-
+		this.panelAjoutObjet   = new PanelAjoutObjet  (ctrl, frameMere);
 
 		this.tbAjout = new JTabbedPane();
 
-		
 		/* ---------------------------------- */
 		/*    Configuration des composants    */
 		/* ---------------------------------- */
@@ -49,7 +47,7 @@ public class PanelAjout extends JPanel
 		/* ---------------------------------- */
 
 		this.tbAjout.addTab("Cellule", this.panelAjoutCellule);
-		this.tbAjout.addTab("Objet"  , new JPanel() );
+		this.tbAjout.addTab("Objet"  , this.panelAjoutObjet  );
 
 		this.add(this.tbAjout );
 
@@ -57,10 +55,30 @@ public class PanelAjout extends JPanel
 		/* ---------------------------------- */
 		/*      Activation des composants     */
 		/* ---------------------------------- */
+
+		this.tbAjout.addChangeListener(this);
 		
 	}
 
-	public void retirerSelection() {this.panelAjoutCellule.retirerSelection();}
-    public void majIHM          () {this.panelAjoutCellule.majIHM          ();}          
+
+    public void majIHMCellule () 
+	{
+		this.panelAjoutCellule.retirerSelection();
+		this.panelAjoutCellule.majIHM();
+	}
+
+
+	@Override
+	public void stateChanged(ChangeEvent e) 
+	{
+		if ( ( (JTabbedPane) e.getSource() ).getSelectedComponent() == this.panelAjoutCellule )
+			this.panelAjoutCellule.majIHM();
+		else
+		{
+			this.frameMere.setTailleSplitPane(FrameEdition.TAILLE_SP_STANDARD);
+			this.panelAjoutObjet.majIHM();
+		}
+
+	}          
 	
 }

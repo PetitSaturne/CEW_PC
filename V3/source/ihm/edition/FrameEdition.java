@@ -72,28 +72,6 @@ public class FrameEdition extends JFrame
 		/* ---------------------------------- */
 
 		this.spp.setEnabled    (false);
-
-		/*this.spp.setUI(new BasicSplitPaneUI()
-		{
-			@Override
-			public BasicSplitPaneDivider createDefaultDivider()
-			{
-				return new BasicSplitPaneDivider(this)
-				{
-					{   // bloc d'initialisation : s'exécute à la création
-						this.setBackground(new Color(0,0,0,0));
-						this.setBorder(null);
-						
-					}
-
-					@Override
-					public void paint(Graphics g) { }
-				};
-			}
-
-		});*/
-
-
 		this.spp.setBorder(null);
 		this.spp.setOpaque(false);
 		this.spp.setDividerSize(3);
@@ -131,17 +109,16 @@ public class FrameEdition extends JFrame
 
 	public void gererPanelAjout()
 	{
-		if (!panelAjoutVisible() ) 
+		if (!this.panelAjoutVisible() ) 
 		{
-			this.spp.setRightComponent(this.panelAjout);
-			this.setTailleSplitPane(TAILLE_SP_STANDARD);
+			this.spp.setRightComponent(this.panelAjout   );
+			this.panelAjout.majIHMCellule();
 		}
 		else 
 		{
 			this.spp.setRightComponent(null);
 
-			this.panelAjout.retirerSelection();
-			this.panelAjout.majIHM();
+			this.panelAjout.majIHMCellule();
 		}                     
 
 
@@ -154,8 +131,7 @@ public class FrameEdition extends JFrame
 		@Override
 		public void windowClosing(WindowEvent e) 
 		{
-			FrameEdition.this.panelAjout.retirerSelection();
-			FrameEdition.this.panelAjout.majIHM();
+			FrameEdition.this.panelAjout.majIHMCellule();
 			FrameEdition.this.ctrl.lancerFrame("Menu");
 		}
 	}

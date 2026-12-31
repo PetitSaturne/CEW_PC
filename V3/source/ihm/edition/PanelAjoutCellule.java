@@ -10,7 +10,7 @@ import java.awt.event.*;
 
 
 
-public class PanelAjoutCellule extends PanelAjoutElement implements ActionListener
+public class PanelAjoutCellule extends PanelAjoutElement
 {
 
 
@@ -39,7 +39,7 @@ public class PanelAjoutCellule extends PanelAjoutElement implements ActionListen
 		/*       Création des composants      */
 		/* ---------------------------------- */
 
-		this.panelPrc    = new JPanel(new BorderLayout() );
+		this.panelPrc    = new JPanel(new BorderLayout(0,75) );
 
 		this.panelNord   = new JPanel();
 		this.panelCentre = new JPanel();
@@ -54,7 +54,7 @@ public class PanelAjoutCellule extends PanelAjoutElement implements ActionListen
 
 		/* ------------- Equipes ------------ */
 
-		for (int cpt = 0; cpt < this.ctrl.getEnsEquipe().length; cpt++) 	
+		for (int cpt = 0; cpt < super.ctrl.getEnsEquipe().length; cpt++) 	
 		{
 
 			Image sprite;
@@ -63,11 +63,11 @@ public class PanelAjoutCellule extends PanelAjoutElement implements ActionListen
 
 			int tailleSelection = 120; // à ajuster
 
-			sprite    = new ImageIcon(FrameEdition.LIEN_SPRITES + "equipe_" + this.ctrl.getEnsEquipe()[cpt]
+			sprite    = new ImageIcon(FrameEdition.LIEN_SPRITES + "equipe_" + super.ctrl.getEnsEquipe()[cpt]
                              + "/types_cellule/classique/niveau_1.png").getImage();
 			
-			tglBtnTemp = this.configTglBtn(tailleSelection, sprite);
-			tglBtnTemp.setText(this.ctrl.getEnsEquipe()[cpt]);
+			tglBtnTemp = super.configTglBtn(tailleSelection, sprite, 1.0, 0.0);
+			tglBtnTemp.setText(super.ctrl.getEnsEquipe()[cpt]);
 
 			this.tabTglEquipe[cpt] = tglBtnTemp;
 		}
@@ -128,10 +128,10 @@ public class PanelAjoutCellule extends PanelAjoutElement implements ActionListen
 
 
 	}
-
+	
+	@Override
 	public void majIHM()
 	{
-
 
 		if (this.equipeSelectionnee != null )
 		{
@@ -141,8 +141,6 @@ public class PanelAjoutCellule extends PanelAjoutElement implements ActionListen
 
 			for (JToggleButton tglCellule : tabTglCellule) 
 				this.btgCellule.remove(tglCellule);
-				
-			
 
 			for (int cpt = 0; cpt < this.ctrl.getEnsType().length; cpt++) 	
 			{
@@ -159,12 +157,7 @@ public class PanelAjoutCellule extends PanelAjoutElement implements ActionListen
 
 				if (fichierCellule.contains("é") ) fichierCellule = fichierCellule.replace('é', 'e');
 
-				sprite = new ImageIcon
-				(
-					fichierCellule
-
-				).getImage();
-
+				sprite = new ImageIcon(fichierCellule).getImage();
 
 				// Permet de changer légèrement la façon dont l'anneau affiché
 				// en fonction du type de cellule sélectionné
@@ -175,7 +168,7 @@ public class PanelAjoutCellule extends PanelAjoutElement implements ActionListen
 				switch (this.ctrl.getEnsType()[cpt].toLowerCase())
 				{
 					// Décale un peu vers le bas du fait que ça soit un triangle
-					case "attaque"        -> decalageY = -1.0 / 6;	
+					case "attaque"         -> decalageY = -1.0 / 6;	
 
 					// Aggrandi un peu l'anneau car la forme d'origine touche les bords
 					case "défense","bonus" -> echelle   = 1.10;		
@@ -195,7 +188,7 @@ public class PanelAjoutCellule extends PanelAjoutElement implements ActionListen
 
 		else 
 		{
-			this.panelPrc.remove(this.panelCentre);
+			this.panelPrc .remove(this.panelCentre);
 			this.frameMere.setTailleSplitPane( (int) (FrameEdition.TAILLE_SP_STANDARD) );
 		}
 		

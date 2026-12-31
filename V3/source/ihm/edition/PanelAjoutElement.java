@@ -11,16 +11,17 @@ import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.Insets;
 import java.awt.RenderingHints;
+import java.awt.event.ActionListener;
 
 import source.Controleur;
 
-public abstract class PanelAjoutElement extends JPanel
+public abstract class PanelAjoutElement extends JPanel implements ActionListener
 {
 
 	protected Controleur   ctrl;
 	protected FrameEdition frameMere;
 
-	public PanelAjoutElement( Controleur ctrl, FrameEdition frameMere)
+	protected PanelAjoutElement( Controleur ctrl, FrameEdition frameMere)
 	{
 		this.ctrl      = ctrl;
 		this.frameMere = frameMere;
@@ -70,11 +71,6 @@ public abstract class PanelAjoutElement extends JPanel
 		}
 
 		return panel;
-	}
-
-	protected JToggleButton configTglBtn(int tailleSelection, Image sprite)
-	{
-		return this.configTglBtn(tailleSelection, sprite, 1.0, 0.0);
 	}
 
 	protected JToggleButton configTglBtn(int tailleSelection, Image sprite, double echelleAnneau, double decalageY)

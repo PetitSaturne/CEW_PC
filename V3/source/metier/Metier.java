@@ -1,7 +1,5 @@
 package source.metier;
 
-import java.util.*;
-
 public class Metier
 {
 
