@@ -4,6 +4,7 @@
 
 ./source/metier/exceptions/LiaisonException.java
 ./source/metier/exceptions/AjoutException.java
+./source/metier/exceptions/PlateauException.java
 
 ./source/metier/Metier.java
 

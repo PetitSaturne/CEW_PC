@@ -24,7 +24,7 @@ public class Metier
 
 	public void setNiveau(String niveau)
 	{
-		this.niveau = new Niveau();
+		this.niveau = new Niveau(10,10);
 		this.niveau.setNomNiveau(niveau);
 
 	}

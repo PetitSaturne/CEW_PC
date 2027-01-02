@@ -1,29 +1,40 @@
 package source.metier;
 
 import source.metier.unites.*;
+import source.metier.exceptions.*;
+import source.metier.obstacles.*;
 
 import java.util.*;
 
-import source.metier.exceptions.*;
 
 public class Niveau
 { 
+
+	private static final int NB_LIGNE_MAX   = 100;
+	private static final int NB_COLONNE_MAX = 100;
+
+	// La taillke qu'une Cellule prend sur le plateau, sa surface étant taille * taille;
+	private static final int TAILLE_EMPRISE = 3;
 
 	protected static final String[] TAB_EQUIPE = {"Verte"    , "Rouge"  , "Rose", "Orange", "Grise"  };
 	protected static final String[] TAB_TYPE   = {"Classique", "Attaque", "Soin", "Bonus" , "Défense"};
 	protected static final String[] TAB_OBJET  = {"Mur"};
 
+	private Element[][] plateauElements;
+
 	private List<Equipe>  lstEquipes;
 	private List<Liaison> lstLiaisons;
 
+
 	private String nomNiveau;
 	
-	public Niveau()
+	public Niveau(int nbLigne, int nbCol)
 	{
 		this.lstEquipes  = new ArrayList<Equipe >();
 		this.lstLiaisons = new ArrayList<Liaison>();
 
 		this.nomNiveau = null;
+		this.plateauElements = new Element[nbLigne][nbCol];
 	}
 
 	/* ---------------------------------- */
@@ -42,9 +53,6 @@ public class Niveau
 		return null;
 
 	}
-
-
-
 
 	/**
 	 * 
@@ -80,6 +88,8 @@ public class Niveau
 
 	}
 
+	public Element getElement(int lig, int col) {return this.plateauElements[lig][col];}
+
 
 
 	/* ---------------------------------- */
@@ -87,8 +97,6 @@ public class Niveau
 	/* ---------------------------------- */
 
 	public void setNomNiveau(String nom) { this.nomNiveau = nom;}
-
-
 
 	/* ---------------------------------- */
 	/*           Autres Méthodes          */
@@ -145,6 +153,76 @@ public class Niveau
 			System.out.println(e.getMessage() );
 		}
 		
+	}
+
+	public boolean estPlace(Element e) 
+	{
+		for (int cptLig = 0; cptLig < this.plateauElements.length; cptLig++) 
+			for (int cptCol = 0; cptCol < this.plateauElements[cptLig].length; cptCol++) 
+
+				if (this.plateauElements[cptLig][cptCol] == e)
+					return true;
+
+		return false;
+	}
+
+	public boolean placerElement(Element e) 
+	{
+
+		try 
+		{
+
+			
+			if (e.getLig() < 0 || e.getLig() >= this.plateauElements.length ||
+				e.getCol() < 0 || e.getCol() >= this.plateauElements[0].length)
+				throw new PlateauException
+				( "InvalidPositionException", "La position [" + e.getLig() + ":" + e.getCol() + "]   est invalide");
+
+			if (this.plateauElements[e.getLig()][e.getCol()] != null) 
+				throw new PlateauException("ExistingElementException",
+			 "Un élément " + "existe déjà en [" + e.getLig() + ":" + e.getCol() + "]");
+
+			if (estPlace(e) ) throw new PlateauException("AlreadyPlacedException", "L'élément a déjà été posé");
+
+			if (e instanceof Cellule)
+			{
+				int rayon = Niveau.TAILLE_EMPRISE / 2;
+				
+				for (int cptLig = -rayon; cptLig <= rayon; cptLig++) 
+					for (int cptCol = -rayon; cptCol <= rayon; cptCol++) 
+					{
+						int ligEmprise = e.getLig() + cptLig;
+						int colEmprise = e.getCol() + cptCol;
+	
+						if 
+						(
+							ligEmprise >= 0 && ligEmprise < this.plateauElements   .length        &&
+							colEmprise >= 0 && colEmprise < this.plateauElements[0].length        &&
+	
+							this.plateauElements[e.getLig() + cptLig][e.getCol() + cptCol] != null &&
+							this.plateauElements[e.getLig() + cptLig][e.getCol() + cptCol] instanceof Cellule
+						)
+	
+						throw new PlateauException
+						("AreaOccupiedException", 
+						"La zone autour de [" + e.getLig() + ":" + e.getCol() + "] ne peut pas avoir d'autres Cellule");
+					}	
+			}
+
+			System.out.println("Élément placé en [" + e.getLig() + ":" + e.getCol() + "]");
+
+			this.plateauElements[e.getLig()][e.getCol()] = e;
+
+			return true;
+		} 
+		catch (Exception ex) 
+		{
+			System.out.println(ex.getMessage() );
+			return false;
+		}
+
+
+
 	}
 
 	/**
@@ -321,6 +399,8 @@ public class Niveau
 
 	}
 
+
+
 	public void viderLiaison()
 	{
 
@@ -334,6 +414,41 @@ public class Niveau
 
 		this.lstLiaisons.removeAll(lstLiaisons);
 
+	}
+
+	/* ---------------------------------- */
+	/*             Affichages             */
+	/* ---------------------------------- */
+
+	public void afficherPlateau()
+	{
+		String sRet = "";
+		
+
+		for (int lig = 0; lig < this.plateauElements.length; lig++) 
+		{
+			sRet += "\n";
+			for (int col = 0; col < this.plateauElements[lig].length; col++)
+			{
+				if (this.getElement(lig, col) != null )
+				{
+					Element elt = this.getElement(lig, col);
+
+					if (this.getElement(lig, col) instanceof Mur    ) sRet += " M ";
+					if (this.getElement(lig, col) instanceof Cellule)
+					{
+						Cellule cell = (Cellule) elt;
+
+						sRet += " " + cell.getNomPlateau();
+					}
+				}
+				else sRet += " . ";
+
+			}
+		
+		}
+
+		System.out.println(sRet);
 	}
 
 	public String toString()
@@ -351,6 +466,7 @@ public class Niveau
 		return sRet;
 
 	}
+	
 
 	/* ---------------------------------- */
 	/*     Méthodes Privées/Protégées     */

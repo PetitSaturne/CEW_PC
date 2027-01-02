@@ -42,6 +42,8 @@ public class Equipe
 		return null;
 	}
 
+	public Cellule getCellule(int indice) { return this.lstCellule.get(indice);}
+
 
 	public List<Cellule> getLstCellules() { return this.lstCellule;}
 	public int           getNbCellules () { return this.lstCellule.size();}  
@@ -177,7 +179,7 @@ public class Equipe
 			   ( (this.lstCellule.size() > 1) ? "nt" : "")      + " dans l'équipe.\n";
 
 		for (Cellule c : lstCellule) 
-			sRet += "\nCellule " + c.getNom() + " de niveau " + c.getNiveau() + " de type " + c.getCapacite();
+			sRet += "\nCellule " + c.getNom() + " de niveau " + c.getPuissance() + " de type " + c.getCapacite();
 	
 		return sRet;
 		

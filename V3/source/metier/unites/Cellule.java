@@ -70,11 +70,19 @@ public class Cellule extends Element
 
 	public Equipe getEquipe            () { return this.equipe            ; }
 	public int    getPv                () { return this.pv                ; }
-	public int    getNiveau            () { return this.puissance         ; }
+	public int    getPuissance         () { return this.puissance         ; }
 	public int    getNbLiaisonsPossible() { return this.nbLiaisonsPossible; }
 	public int    getNbLiaisonsActive  () { return this.nbLiaisonsActives ; }
 	public String getCapacite          () { return this.capacite          ; }
 	public String getNom               () { return this.nom               ; }
+
+	/* -------- Méthodes pour CUI ------- */
+
+	public String getNomPlateau() 
+	{
+		return "" + this.getEquipe().getNom().charAt(0)+
+		        Character.toLowerCase(this.getCapacite().charAt(0) ) ;
+	}
 	
 	/* ---------------------------------- */
 	/*            Modificateurs           */

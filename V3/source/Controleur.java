@@ -64,13 +64,7 @@ public class Controleur
 	 * 
 	 */
 
-	public void setConfigMetier(String niveau)
-	{
-		this.metier.setNiveau(niveau);
-
-
-
-	}
+	public void setConfigMetier(String niveau) {this.metier.setNiveau(niveau);}
 
 
 	/* ---------------------------------- */
